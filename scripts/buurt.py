@@ -22,4 +22,5 @@ for n,o in enumerate(B):
 # gemene muren die tegen het eigen pand liggen weglaten (die staan al in het model)
 EIG=Polygon([(-13.2,4.2),(-11.9,4.2),(-11.9,.3),(11.9,.3),(11.9,4.2),(13.2,4.2),(13.2,48.1),(12.05,48.1),(12.05,60),(6.4,60),(0,60.4),(-6.4,58.1),(-11.75,58.1),(-11.75,48.1),(-13.2,48.1)]).exterior
 D=np.array(D,np.float32); K=np.array(K); I=np.array(I); weg=np.array([k==0 and all(EIG.distance(shapely.Point(*p[:2]))<.45 for p in t) for t,k in zip(D,K)]); print('gemene muren weg',weg.sum()); D,K,I=D[~weg],K[~weg],I[~weg]
+FR=np.isin(I,(281,370)); np.savez_compressed(R+'/lokaal/buurt_front.npz',t=D[FR],k=np.array(K[FR],np.uint8),i=np.array(I[FR],np.uint16)); D,K,I=D[~FR],K[~FR],I[~FR]   # huizen naast de steeg: uitgewerkt in buurpanden.py
 np.savez_compressed(R+'/lokaal/buurt.npz',t=D,k=np.array(K,np.uint8),i=np.array(I,np.uint16)); print(D.shape,D.reshape(-1,3).min(0),D.reshape(-1,3).max(0))

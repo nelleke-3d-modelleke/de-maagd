@@ -27,7 +27,7 @@ def bekleed(as_,P,rijen,groep):
         per.setdefault(s,[]).append(np.c_[e[:-1]+vg/2,np.full(n,a+vg/2),e[1:]-vg/2,np.full(n,b-vg/2)])
     for s,l in per.items():
         q=np.concatenate(l); d=STEEN[s][3]; b=shapely.box(q[:,0],q[:,1],q[:,2],q[:,3]); vol=shapely.covers(P,b); half=shapely.intersects(P,b)&~vol
-        t=rng.integers(0,3,len(q)); dak=s in('lei','pan')
+        t=rng.integers(0,3,len(q)); dak=s in('lei','leik','pan','panr')
         def punt(u,v,v0=None,h=None): z=d if not dak else d-(d-3)*(v-v0)/h; return O_+np.multiply.outer(u,U)+np.multiply.outer(v,V_)+np.multiply.outer(z*np.ones_like(u),N)
         Q=q[vol]; c=[punt(Q[:,i],Q[:,j],Q[:,1],Q[:,3]-Q[:,1]) for i,j in((0,1),(2,1),(2,3),(0,3))]; tr=np.stack([np.stack([c[0],c[1],c[2]],1),np.stack([c[0],c[2],c[3]],1)],1)
         if dak:                                  # voorkant van lei/pan
